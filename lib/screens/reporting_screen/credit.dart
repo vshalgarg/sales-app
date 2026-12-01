@@ -1,21 +1,21 @@
 import 'package:flutter/material.dart';
-import '../../constants/app_spacing.dart';
+import '../../core/constants/app_spacing.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import 'package:hisabio/provider/master_provider/permission_provider.dart';
-import '../../../../constants/colors_used.dart';
-import '../../../../customs/app_bar.dart';
+import '../../core/constants/app_colors.dart';
+import '../../shared/widgets/app_bars/app_bar.dart';
 import '../../../../enums/customer_mode.dart';
-import '../../../../pop_ups/general_closing_popup.dart';
-import '../../../../pop_ups/scafold_type.dart';
+import '../../shared/dialogs/general_closing_popup.dart';
+import '../../shared/services/scaffold_snackbar.dart';
 import '../../../../reporting_widgets/reporting_card.dart';
 import '../../../../reporting_widgets/reporting_filter_section.dart';
-import '../../model_classes/credits/credit.dart';
+import '../../features/credits/models/credit.dart';
 import '../../pagination/pagination_widget.dart';
 import '../../provider/reporting_provider/credit_provider.dart';
 import '../../provider/entries_provider/entries_section_provider.dart';
-import '../../customs/card_entrance_examination.dart';
+import '../../shared/widgets/cards/card_entrance_animation.dart';
 import '../entry_screen/credit_entry.dart';
 
 class CreditScreen extends StatefulWidget {

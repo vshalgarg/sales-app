@@ -3,12 +3,12 @@ import 'dart:io';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import '../../model_classes/Transport/transport.dart';
-import '../../model_classes/common/api_response.dart';
-import '../../model_classes/entries/add_newsupplier.dart';
-import '../../model_classes/entries/entries_customer_model.dart';
-import '../../model_classes/entries/entries_supplier.dart';
-import '../../model_classes/entries/get_staff_entry.dart';
-import '../../services/entries_services/entries_service.dart';
+import '../../core/network/models/api_response.dart';
+import '../../features/supplier/model/add_newsupplier.dart';
+import '../../features/entries/models/entries_customer_model.dart';
+import '../../features/entries/models/entries_supplier.dart';
+import '../../features/staff/models/get_staff_entry.dart';
+import '../../features/entries/services/entries_service.dart';
 
 class EntriesProvider extends ChangeNotifier {
   final EntriesService _service;

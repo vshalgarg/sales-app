@@ -1,11 +1,11 @@
 import 'dart:developer';
 
-import '../../../../model_classes/common/paginated_response.dart';
+import '../../core/pagination/paginated_response.dart';
 import '../../../../pagination/pagination_provider.dart';
 import '../../model_classes/customer/add_customer_request.dart';
 import '../../model_classes/customer/customer.dart';
 import '../../model_classes/customer/customer_details.dart';
-import '../../services/customer/customer_services.dart';
+import '../../features/customers/customer_services.dart';
 
 class CustomerProvider extends PaginationProvider<Customer> {
   final CustomerService _service;

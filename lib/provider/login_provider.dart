@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:hisabio/model_classes/login_model.dart';
-import 'package:hisabio/network/response_result.dart';
-import 'package:hisabio/shared_preferences/login_token.dart';
-
-import '../services/login.dart';
+import 'package:hisabio/core/network/response_result.dart';
+import '../core/storage/app_storage.dart';
+import '../features/auth/login.dart';
 
 class LoginProvider extends ChangeNotifier {
   final LoginService _loginService;

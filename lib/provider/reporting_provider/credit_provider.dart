@@ -2,11 +2,11 @@ import 'dart:developer';
 
 import 'package:intl/intl.dart';
 
-import '../../model_classes/common/paginated_response.dart';
-import '../../model_classes/credits/add_credit_request.dart';
-import '../../model_classes/credits/credit.dart';
+import '../../core/pagination/paginated_response.dart';
+import '../../features/credits/models/add_credit_request.dart';
+import '../../features/credits/models/credit.dart';
 import '../../pagination/pagination_provider.dart';
-import '../../services/credit/credit_services.dart';
+import '../../features/credits/services/credit_services.dart';
 
 class CreditProvider extends PaginationProvider<Credit> {
   final CreditService _service;

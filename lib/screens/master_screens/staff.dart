@@ -1,21 +1,21 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:hisabio/constants/app_spacing.dart';
-import 'package:hisabio/constants/colors_used.dart';
-import 'package:hisabio/customs/app_bar.dart';
-import 'package:hisabio/customs/containers/master_containers/staff_container.dart';
-import 'package:hisabio/dialog_boxes/master_dialogBoxes/add_staff_dialog.dart';
+import 'package:hisabio/core/constants/app_spacing.dart';
+import 'package:hisabio/core/constants/app_colors.dart';
+import 'package:hisabio/shared/widgets/app_bars/app_bar.dart';
+import 'package:hisabio/shared/widgets/containers/staff_container.dart';
+import 'package:hisabio/features/staff/widgets/add_staff_dialog.dart';
 import 'package:hisabio/enums/staff_mode.dart';
 import 'package:hisabio/model_classes/staff/staff.dart';
 import 'package:hisabio/pagination/pagination_widget.dart';
-import 'package:hisabio/pop_ups/general_closing_popup.dart';
-import 'package:hisabio/pop_ups/scafold_type.dart';
+import 'package:hisabio/shared/dialogs/general_closing_popup.dart';
+import 'package:hisabio/shared/services/scaffold_snackbar.dart';
 import 'package:hisabio/provider/master_provider/staff_provider.dart';
 import 'package:hisabio/provider/master_provider/permission_provider.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:provider/provider.dart';
-import '../../customs/card_entrance_examination.dart';
+import '../../shared/widgets/cards/card_entrance_animation.dart';
 
 class StaffScreen extends StatefulWidget {
   const StaffScreen({super.key});

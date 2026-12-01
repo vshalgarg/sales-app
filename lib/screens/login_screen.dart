@@ -2,15 +2,15 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:hisabio/constants/colors_used.dart';
-import 'package:hisabio/pop_ups/scafold_type.dart';
+import 'package:hisabio/core/constants/app_colors.dart';
+import 'package:hisabio/shared/services/scaffold_snackbar.dart';
 import 'package:hisabio/provider/login_provider.dart';
 import 'package:jwt_decoder/jwt_decoder.dart';
 import 'package:provider/provider.dart';
 
-import '../customs/elevated_button.dart';
+import '../shared/widgets/buttons/custom_elevated_button.dart';
 import '../provider/master_provider/permission_provider.dart';
-import '../services/saved_login_services.dart';
+import '../features/auth/saved_login_services.dart';
 import 'common/web_view_screen.dart';
 import 'home_screen.dart';
 

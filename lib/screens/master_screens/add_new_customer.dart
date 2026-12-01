@@ -1,22 +1,22 @@
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
-import 'package:hisabio/customs/app_bar.dart';
+import 'package:hisabio/shared/widgets/app_bars/app_bar.dart';
 import 'package:hisabio/master_widgets/address_details.dart';
 import 'package:hisabio/master_widgets/bank_details_form.dart';
 import 'package:hisabio/master_widgets/basic_info.dart';
 import 'package:hisabio/master_widgets/bottomnavigation_button.dart';
 import 'package:hisabio/master_widgets/contact_info.dart';
-import 'package:hisabio/pop_ups/scafold_type.dart';
+import 'package:hisabio/shared/services/scaffold_snackbar.dart';
 import 'package:provider/provider.dart';
-import '../../constants/colors_used.dart';
-import '../../customs/dropdown_test.dart';
+import '../../core/constants/app_colors.dart';
+import '../../shared/widgets/dropdowns/custom_dropdown.dart';
 import '../../enums/customer_mode.dart';
 import '../../model_classes/Transport/transport.dart';
 import '../../model_classes/customer/add_customer_request.dart';
 import '../../model_classes/customer/customer_details.dart';
 import '../../model_classes/supplier/bank_details_request.dart';
-import '../../pop_ups/general_closing_popup.dart';
+import '../../shared/dialogs/general_closing_popup.dart';
 import '../../provider/master_provider/customer_provider.dart';
 import '../../provider/master_provider/permission_provider.dart';
 import '../../provider/master_provider/transport_provider.dart';

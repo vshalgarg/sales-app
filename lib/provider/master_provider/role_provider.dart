@@ -1,6 +1,6 @@
 
 import 'package:flutter/material.dart';
-import 'package:hisabio/services/role/role_service.dart';
+import 'package:hisabio/features/roles/role_service.dart';
 
 import '../../model_classes/role/role_model.dart';
 

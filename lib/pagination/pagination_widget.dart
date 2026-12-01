@@ -5,8 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:page_turn_animation/page_turn_animation.dart';
 
-import '../constants/app_spacing.dart';
-import '../model_classes/common/pagination_state.dart';
+import '../core/constants/app_spacing.dart';
+import '../core/pagination/pagination_state.dart';
 
 class PaginationWidget<T> extends StatefulWidget {
   final PaginationState pagination;

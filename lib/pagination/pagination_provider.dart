@@ -1,9 +1,9 @@
 
 import 'package:flutter/material.dart';
 
-import '../model_classes/common/paginated_list.dart';
-import '../model_classes/common/paginated_response.dart';
-import '../model_classes/common/pagination_state.dart';
+import '../core/pagination/paginated_list.dart';
+import '../core/pagination/paginated_response.dart';
+import '../core/pagination/pagination_state.dart';
 
 abstract class PaginationProvider<T> extends ChangeNotifier {
   final PaginatedList<T> data = PaginatedList<T>();

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:hisabio/customs/app_bar.dart';
+import 'package:hisabio/shared/widgets/app_bars/app_bar.dart';
 import 'package:provider/provider.dart';
 
-import '../../constants/colors_used.dart';
-import '../../pop_ups/scafold_type.dart';
+import '../../core/constants/app_colors.dart';
+import '../../shared/services/scaffold_snackbar.dart';
 import '../../provider/master_provider/config_provider.dart';
 
 class ConfigurationScreen extends StatefulWidget {

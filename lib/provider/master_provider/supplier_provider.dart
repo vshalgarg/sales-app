@@ -1,10 +1,10 @@
 
-import '../../../../model_classes/common/paginated_response.dart';
+import '../../core/pagination/paginated_response.dart';
 import '../../../../pagination/pagination_provider.dart';
 import '../../model_classes/supplier/add_supplier_request.dart';
 import '../../model_classes/supplier/supplier.dart';
 import '../../model_classes/supplier/supplier_details.dart';
-import '../../services/suppliers/supplier_service.dart';
+import '../../features/supplier/services/supplier_service.dart';
 
 
 class SupplierProvider extends PaginationProvider<Supplier> {

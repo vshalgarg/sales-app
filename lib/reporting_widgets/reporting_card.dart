@@ -1,11 +1,11 @@
 
 import 'package:flutter/material.dart';
-import 'package:hisabio/constants/app_spacing.dart';
+import 'package:hisabio/core/constants/app_spacing.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:intl/intl.dart';
 
-import '../constants/colors_used.dart';
-import '../customs/card_action_panel.dart';
+import '../core/constants/app_colors.dart';
+import '../shared/widgets/cards/card_action_panel.dart';
 
 class ReportField {
   final String label;

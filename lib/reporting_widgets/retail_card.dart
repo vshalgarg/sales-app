@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:hisabio/constants/app_spacing.dart';
+import 'package:hisabio/core/constants/app_spacing.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:intl/intl.dart';
 
-import '../constants/colors_used.dart';
-import '../constants/custom_icons.dart';
-import '../customs/card_action_panel.dart';
+import '../core/constants/app_colors.dart';
+import '../shared/widgets/custom_icons.dart';
+import '../shared/widgets/cards/card_action_panel.dart';
 
 class RetailCard extends StatelessWidget {
   final List<MapEntry<String, String>> fields;
@@ -202,30 +202,6 @@ class RetailCard extends StatelessWidget {
                   ),
                 ),
               ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _actionButton({
-    required IconData icon,
-    required Color color,
-    required VoidCallback onTap,
-  }) {
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        borderRadius: BorderRadius.circular(5),
-        onTap: onTap,
-        child: SizedBox(
-          width: 32,
-          child: Center(
-            child: customIcon(
-              icon: icon,
-              iconColor: color,
-              bgColor: color,
             ),
           ),
         ),

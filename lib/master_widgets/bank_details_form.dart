@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:iconsax/iconsax.dart';
-import '../constants/colors_used.dart';
+import '../core/constants/app_colors.dart';
 import '../enums/customer_mode.dart';
 
 class BankDetailsSection extends StatefulWidget {

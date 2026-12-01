@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
-import '../constants/colors_used.dart';
-import '../customs/dropdown_test.dart';
+import '../core/constants/app_colors.dart';
+import '../shared/widgets/dropdowns/custom_dropdown.dart';
 
 class FilterDropdown {
   final String label;

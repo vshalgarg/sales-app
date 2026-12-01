@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:hisabio/constants/colors_used.dart';
+import 'package:hisabio/core/constants/app_colors.dart';
 
 import '../enums/customer_mode.dart';
 

@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
-import '../../constants/colors_used.dart';
+import '../../core/constants/app_colors.dart';
 import '../../provider/reporting_provider/ledger_provider.dart';
 
 class LedgerDetailsScreen extends StatelessWidget {

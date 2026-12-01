@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
-import 'package:hisabio/customs/containers/new_custom_app_bar.dart';
-import 'package:hisabio/customs/widget_menu.dart';
+import 'package:hisabio/shared/widgets/app_bars/new_custom_app_bar.dart';
+import 'package:hisabio/shared/widgets/widget_menu.dart';
 import 'package:hisabio/screens/reporting_screen/bills.dart';
 import 'package:hisabio/screens/reporting_screen/credit.dart';
 import 'package:hisabio/screens/reporting_screen/ledger.dart';
 import 'package:hisabio/screens/reporting_screen/purchase.dart';
 import 'package:hisabio/screens/reporting_screen/retail.dart';
 import 'package:provider/provider.dart';
-import '../constants/colors_used.dart';
+import '../core/constants/app_colors.dart';
+import '../core/storage/app_storage.dart';
 import '../provider/master_provider/config_provider.dart';
 import '../provider/master_provider/permission_provider.dart';
-import '../shared_preferences/login_token.dart';
 import 'master_screens/access_management.dart';
 import 'master_screens/configurations.dart';
 import 'master_screens/customer.dart';
@@ -209,32 +209,6 @@ class _HomeScreenState extends State<HomeScreen> {
                               );
                             },
                           ),
-                        if (canShowAccessManagement)
-                          menuItemCard(
-                            imagePath: "assets/images/access_management.png",
-                            title: "Access Management",
-                            onTap: () {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (context) => AccessManagementScreen(),
-                                ),
-                              );
-                            },
-                          ),
-                        if (role.trim().toUpperCase() == "ADMIN")
-                          menuItemCard(
-                            imagePath: "assets/images/config.png",
-                            title: "Configurations",
-                            onTap: () {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (context) => ConfigurationScreen(),
-                                ),
-                              );
-                            },
-                          ),
                         if (canShowBills)
                           menuItemCard(
                             imagePath: "assets/images/bill.png",
@@ -296,6 +270,32 @@ class _HomeScreenState extends State<HomeScreen> {
                                 context,
                                 MaterialPageRoute(
                                   builder: (context) => LedgerReporting(),
+                                ),
+                              );
+                            },
+                          ),
+                        if (role.trim().toUpperCase() == "ADMIN")
+                          menuItemCard(
+                            imagePath: "assets/images/config.png",
+                            title: "Configurations",
+                            onTap: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => ConfigurationScreen(),
+                                ),
+                              );
+                            },
+                          ),
+                        if (canShowAccessManagement)
+                          menuItemCard(
+                            imagePath: "assets/images/access_management.png",
+                            title: "Access Management",
+                            onTap: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => AccessManagementScreen(),
                                 ),
                               );
                             },

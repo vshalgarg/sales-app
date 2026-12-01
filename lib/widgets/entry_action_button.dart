@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../constants/colors_used.dart';
+import '../core/constants/app_colors.dart';
 
 class EntryActionButton extends StatelessWidget {
   final String text;

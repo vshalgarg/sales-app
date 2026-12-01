@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:hisabio/customs/dropdown_test.dart';
-import 'package:hisabio/pop_ups/scafold_type.dart';
+import 'package:hisabio/shared/widgets/dropdowns/custom_dropdown.dart';
+import 'package:hisabio/shared/services/scaffold_snackbar.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
-import '../../constants/colors_used.dart';
-import '../../model_classes/entries/entries_supplier.dart';
+import '../../core/constants/app_colors.dart';
+import '../../features/entries/models/entries_supplier.dart';
 import '../../provider/entries_provider/entries_section_provider.dart';
 import '../../provider/reporting_provider/retail_provider.dart';
 

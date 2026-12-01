@@ -1,21 +1,21 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
-import 'package:hisabio/constants/app_spacing.dart';
-import 'package:hisabio/constants/colors_used.dart';
-import 'package:hisabio/customs/app_bar.dart';
-import 'package:hisabio/customs/containers/master_containers/master_container.dart';
-import 'package:hisabio/pop_ups/scafold_type.dart';
+import 'package:hisabio/core/constants/app_spacing.dart';
+import 'package:hisabio/core/constants/app_colors.dart';
+import 'package:hisabio/shared/widgets/app_bars/app_bar.dart';
+import 'package:hisabio/shared/widgets/containers/master_container.dart';
+import 'package:hisabio/shared/services/scaffold_snackbar.dart';
 import 'package:hisabio/screens/master_screens/add_new_customer.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:provider/provider.dart';
-import '../../dialog_boxes/master_dialogBoxes/copy_supplier_details_dialog.dart';
+import '../../features/supplier/widgets/copy_supplier_details_dialog.dart';
 import '../../enums/customer_mode.dart';
 import '../../model_classes/customer/customer.dart';
 import '../../pagination/pagination_widget.dart';
-import '../../pop_ups/general_closing_popup.dart';
+import '../../shared/dialogs/general_closing_popup.dart';
 import '../../provider/master_provider/customer_provider.dart';
 import '../../provider/master_provider/permission_provider.dart';
-import '../../customs/card_entrance_examination.dart';
+import '../../shared/widgets/cards/card_entrance_animation.dart';
 
 class CustomerScreen extends StatefulWidget {
   const CustomerScreen({super.key});

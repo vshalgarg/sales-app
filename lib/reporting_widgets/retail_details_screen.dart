@@ -3,8 +3,8 @@ import 'package:hisabio/model_classes/retailers/retail_details.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
-import '../constants/colors_used.dart';
-import '../customs/app_bar.dart';
+import '../core/constants/app_colors.dart';
+import '../shared/widgets/app_bars/app_bar.dart';
 import '../model_classes/retailers/retail_deposit_history_model.dart';
 import '../provider/reporting_provider/retail_provider.dart';
 import '../provider/master_provider/permission_provider.dart';

@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import '../../constants/app_spacing.dart';
-import 'package:hisabio/constants/colors_used.dart';
-import 'package:hisabio/customs/app_bar.dart';
+import '../../core/constants/app_spacing.dart';
+import 'package:hisabio/core/constants/app_colors.dart';
+import 'package:hisabio/shared/widgets/app_bars/app_bar.dart';
 import 'package:hisabio/enums/customer_mode.dart';
-import 'package:hisabio/pop_ups/general_closing_popup.dart';
-import 'package:hisabio/pop_ups/scafold_type.dart';
+import 'package:hisabio/shared/dialogs/general_closing_popup.dart';
+import 'package:hisabio/shared/services/scaffold_snackbar.dart';
 import 'package:hisabio/provider/reporting_provider/bill_provider.dart';
 import 'package:hisabio/provider/master_provider/permission_provider.dart';
 import 'package:hisabio/provider/entries_provider/entries_section_provider.dart';
@@ -15,9 +15,9 @@ import 'package:iconsax/iconsax.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
-import '../../model_classes/bills/bill.dart';
+import '../../features/bills/models/bill.dart';
 import '../../pagination/pagination_widget.dart';
-import '../../customs/card_entrance_examination.dart';
+import '../../shared/widgets/cards/card_entrance_animation.dart';
 
 class Bills extends StatefulWidget {
   const Bills({super.key});

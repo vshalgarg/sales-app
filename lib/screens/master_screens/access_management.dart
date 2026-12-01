@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:hisabio/constants/app_spacing.dart';
-import 'package:hisabio/constants/colors_used.dart';
-import 'package:hisabio/customs/app_bar.dart';
+import 'package:hisabio/core/constants/app_spacing.dart';
+import 'package:hisabio/core/constants/app_colors.dart';
+import 'package:hisabio/shared/widgets/app_bars/app_bar.dart';
 import 'package:hisabio/provider/master_provider/role_provider.dart';
 import 'package:hisabio/provider/master_provider/permission_provider.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:provider/provider.dart';
-import '../../constants/custom_icons.dart';
+import '../../shared/widgets/custom_icons.dart';
 import '../../model_classes/role/role_model.dart';
 import '../../pagination/user_pagination_widget.dart';
 

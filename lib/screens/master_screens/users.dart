@@ -1,21 +1,21 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:hisabio/constants/app_spacing.dart';
+import 'package:hisabio/core/constants/app_spacing.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:provider/provider.dart';
 
-import '../../constants/colors_used.dart';
-import '../../customs/app_bar.dart';
-import '../../customs/card_entrance_examination.dart';
-import '../../customs/containers/master_containers/users_container.dart';
-import '../../dialog_boxes/master_dialogBoxes/add_new_user.dart';
-import '../../dialog_boxes/master_dialogBoxes/edit_user.dart';
-import '../../dialog_boxes/master_dialogBoxes/update_user_password.dart';
+import '../../core/constants/app_colors.dart';
+import '../../shared/widgets/app_bars/app_bar.dart';
+import '../../shared/widgets/cards/card_entrance_animation.dart';
+import '../../shared/widgets/containers/user_container.dart';
+import '../../features/users/widgets/add_new_user.dart';
+import '../../features/users/widgets/edit_user.dart';
+import '../../features/users/widgets/update_user_password.dart';
 import '../../model_classes/user/user.dart';
 import '../../pagination/user_pagination_widget.dart';
-import '../../pop_ups/general_closing_popup.dart';
-import '../../pop_ups/scafold_type.dart';
+import '../../shared/dialogs/general_closing_popup.dart';
+import '../../shared/services/scaffold_snackbar.dart';
 import '../../provider/master_provider/permission_provider.dart';
 import '../../provider/master_provider/user_provider.dart';
 

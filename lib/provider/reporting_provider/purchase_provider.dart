@@ -3,13 +3,13 @@ import 'dart:developer';
 import 'dart:io';
 import 'package:file_picker/file_picker.dart';
 import 'package:intl/intl.dart';
-import '../../model_classes/common/paginated_response.dart';
-import '../../model_classes/entries/entries_supplier.dart';
+import '../../core/pagination/paginated_response.dart';
+import '../../features/entries/models/entries_supplier.dart';
 import '../../model_classes/purchases/add_purchase_request.dart';
 import '../../model_classes/purchases/get_purchase_model.dart';
 import '../../model_classes/purchases/purchase.dart';
 import '../../pagination/pagination_provider.dart';
-import '../../services/purchase/purchase_service.dart';
+import '../../features/purchases/purchase_service.dart';
 
 class PurchaseProvider extends PaginationProvider<Purchase> {
   final PurchaseService _service;

@@ -3,12 +3,12 @@ import 'dart:io';
 import 'package:flutter/cupertino.dart';
 import 'package:intl/intl.dart';
 
-import '../../../../model_classes/common/paginated_response.dart';
+import '../../core/pagination/paginated_response.dart';
 import '../../../../pagination/pagination_provider.dart';
-import '../../model_classes/bills/add_bill_request.dart';
-import '../../model_classes/bills/bill.dart';
-import '../../model_classes/bills/bill_details.dart';
-import '../../services/bills/bill_service.dart';
+import '../../features/bills/models/add_bill_request.dart';
+import '../../features/bills/models/bill.dart';
+import '../../features/bills/models/bill_details.dart';
+import '../../features/bills/services/bill_service.dart';
 
 class BillProvider extends PaginationProvider<Bill> {
   final BillService _service;

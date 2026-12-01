@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../model_classes/user/add_user_request.dart';
 import '../../model_classes/user/user.dart';
-import '../../services/user/user_service.dart';
+import '../../features/users/services/user_service.dart';
 
 class UserProvider extends ChangeNotifier {
   final UserService _service;

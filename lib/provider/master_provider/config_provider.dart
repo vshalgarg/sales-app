@@ -1,6 +1,6 @@
 import 'package:flutter/cupertino.dart';
 
-import '../../services/config/configuration_services.dart';
+import '../../features/config/configuration_services.dart';
 
 class ConfigProvider extends ChangeNotifier {
   final ConfigurationService _configurationService;

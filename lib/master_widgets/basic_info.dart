@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:hisabio/constants/list_items.dart';
+import 'package:hisabio/core/utils/list_items.dart';
 
-import '../constants/colors_used.dart';
-import '../customs/dropdown_test.dart';
+import '../core/constants/app_colors.dart';
+import '../shared/widgets/dropdowns/custom_dropdown.dart';
 import '../enums/customer_mode.dart';
 
 class SupplierBasicInfo extends StatefulWidget {

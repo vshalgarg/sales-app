@@ -1,9 +1,9 @@
-import '../../../../model_classes/common/paginated_response.dart';
+import '../../core/pagination/paginated_response.dart';
 import '../../../../pagination/pagination_provider.dart';
 import '../../model_classes/Transport/add_transport_request.dart';
 import '../../model_classes/Transport/transport.dart';
 import '../../model_classes/transport/transport_details.dart';
-import '../../services/transport/transport_service.dart';
+import '../../features/transport/transport_service.dart';
 
 class TransportProvider extends PaginationProvider<Transport> {
   final TransportService _service;

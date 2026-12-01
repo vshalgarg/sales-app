@@ -3,8 +3,7 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 
 import '../../model_classes/get_ledger_details.dart';
-import '../../services/ledger/ledger_service.dart';
-import '../../utils/loading_service.dart';
+import '../../features/ledger/ledger_service.dart';
 
 class LedgerProvider extends ChangeNotifier {
   final LedgerService _service;

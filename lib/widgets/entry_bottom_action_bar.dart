@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../constants/colors_used.dart';
+import '../core/constants/app_colors.dart';
 import 'entry_action_button.dart';
 
 class EntryBottomActionBar extends StatelessWidget {

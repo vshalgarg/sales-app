@@ -1,15 +1,15 @@
 
 import 'package:hisabio/provider/master_provider/permission_provider.dart';
 import 'package:flutter/material.dart';
-import 'package:hisabio/customs/dropdown_test.dart';
-import 'package:hisabio/pop_ups/scafold_type.dart';
+import 'package:hisabio/shared/widgets/dropdowns/custom_dropdown.dart';
+import 'package:hisabio/shared/services/scaffold_snackbar.dart';
 import 'package:provider/provider.dart';
 
-import '../../constants/colors_used.dart';
-import '../../constants/save_excel_ledger.dart';
-import '../../customs/app_bar.dart';
-import '../../model_classes/entries/entries_customer_model.dart';
-import '../../model_classes/entries/entries_supplier.dart';
+import '../../core/constants/app_colors.dart';
+import '../../shared/services/excel_service.dart';
+import '../../shared/widgets/app_bars/app_bar.dart';
+import '../../features/entries/models/entries_customer_model.dart';
+import '../../features/entries/models/entries_supplier.dart';
 import '../../provider/entries_provider/entries_section_provider.dart';
 import '../../provider/reporting_provider/ledger_provider.dart';
 import 'ledger_details_screen.dart';

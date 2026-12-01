@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../constants/colors_used.dart';
-import '../../customs/app_bar.dart';
+import '../../core/constants/app_colors.dart';
+import '../../shared/widgets/app_bars/app_bar.dart';
 import '../../enums/customer_mode.dart';
 import '../../master_widgets/address_details.dart';
 import '../../master_widgets/bottomnavigation_button.dart';
 import '../../master_widgets/contact_info.dart';
 import '../../model_classes/Transport/add_transport_request.dart';
 import '../../model_classes/Transport/transport.dart';
-import '../../pop_ups/general_closing_popup.dart';
-import '../../pop_ups/scafold_type.dart';
+import '../../shared/dialogs/general_closing_popup.dart';
+import '../../shared/services/scaffold_snackbar.dart';
 import '../../provider/master_provider/permission_provider.dart';
 import '../../provider/master_provider/transport_provider.dart';
 import 'add_new_supplier.dart';

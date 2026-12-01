@@ -1,13 +1,13 @@
 import 'package:flutter/cupertino.dart';
 import 'package:intl/intl.dart';
 
-import '../../../../model_classes/common/paginated_response.dart';
+import '../../core/pagination/paginated_response.dart';
 import '../../../../pagination/pagination_provider.dart';
 import '../../model_classes/retailers/add_deposit_model.dart';
 import '../../model_classes/retailers/retail_deposit_history_model.dart';
 import '../../model_classes/retailers/retail_details.dart';
 import '../../model_classes/retailers/retail_model.dart';
-import '../../services/retail/retail_service.dart';
+import '../../features/retail/retail_service.dart';
 
 class RetailProvider extends PaginationProvider<Retail> {
   final RetailService _service;
