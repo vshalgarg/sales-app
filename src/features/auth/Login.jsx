@@ -188,11 +188,9 @@ const handleSubmit = async (e) => {
           <div className="text-center mb-4">
             <div className="flex justify-center">
               <img
-                src="/logo.png"
+                src="/hisabio_logo.png"
                 alt="Hisabio Logo"
-                width="800"
-                height="450"
-                className="w-36 md:w-64 h-auto object-contain"
+                className="w-auto h-24 md:h-28 max-w-full object-contain"
                 fetchPriority="high"
                 loading="eager"
               />
@@ -303,7 +301,7 @@ const handleSubmit = async (e) => {
             </button>
 
             <p className="text-xs text-center text-gray-500 leading-relaxed">
-              By continuing, you agree to our{" "}
+              {" "}
               <a
                 href="/terms-and-conditions"
                 target="_blank"
