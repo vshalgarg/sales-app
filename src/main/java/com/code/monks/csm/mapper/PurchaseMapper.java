@@ -4,8 +4,10 @@ import com.code.monks.csm.dto.purchase.PurchaseDetailResponse;
 import com.code.monks.csm.dto.purchase.PurchaseImageDto;
 import com.code.monks.csm.dto.purchase.SupplierPurchaseDetailDto;
 import com.code.monks.csm.dto.response.BankDetailResponseDto;
+import com.code.monks.csm.dto.response.CopyCustomerDTO;
 import com.code.monks.csm.dto.response.CopySupplierDTO;
 import com.code.monks.csm.dto.response.PurchaseHistoryResponseDto;
+import com.code.monks.csm.entity.CustomerEntity;
 import com.code.monks.csm.entity.PurchaseEntity;
 import com.code.monks.csm.entity.PurchaseImageEntity;
 import com.code.monks.csm.entity.SupplierEntity;
@@ -103,6 +105,7 @@ public class PurchaseMapper {
                                 : null
                 )
                 .customerId(entity.getCustomer().getId())
+                .supplierId(entity.getSupplier().getId())
                 .remarks(entity.getRemarks())
                 .build();
     }
@@ -120,6 +123,23 @@ public class PurchaseMapper {
         )) .toList();
         return new CopySupplierDTO(
                 supplier.getSupplierName(),
+                bankDetails
+        );
+    }
+
+    public CopyCustomerDTO toCustomerCopyDto(
+            CustomerEntity customer
+    ) {
+        List<BankDetailResponseDto> bankDetails = customer.getBankDetails() == null ? List.of() : customer.getBankDetails() .stream() .map(bank -> new BankDetailResponseDto(
+                bank.getId(),
+                bank.getBankName(),
+                bank.getIfscCode(),
+                bank.getBranchName(),
+                bank.getAccountName(),
+                bank.getAccountNumber()
+        )) .toList();
+        return new CopyCustomerDTO(
+                customer.getCustomerName(),
                 bankDetails
         );
     }
