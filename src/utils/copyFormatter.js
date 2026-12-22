@@ -251,6 +251,47 @@ export const getCustomerFormattedText = (customer) => {
   };
 };
 
+export const getCustomersFormattedText = (data) => {
+  const customers = data?.customers ?? [];
+
+  if (!customers.length) {
+    return { html: "", text: "" };
+  }
+
+  const html = customers
+    .map((customer) => {
+      const bank = buildBankCopyData(customer);
+
+      const bankParts = bank?.accounts
+        ?.map((account) => {
+          const details = account.fields
+            .map(({ label, value }) => `${label}: ${value}`)
+            .join(", ");
+
+          return bank.accounts.length > 1
+            ? `${account.label} (${details})`
+            : details;
+        })
+        .join(" | ");
+
+      const entry = {
+        Name: customer.customerName || customer.supplierName || "",
+        ...(bankParts ? { "Bank Details": bankParts } : {}),
+      };
+
+      return Object.entries(entry)
+        .filter(([_, value]) => value !== "")
+        .map(([key, value]) => `<b>${key}:</b> ${value}`)
+        .join("<br/>");
+    })
+    .join("<br/><br/>");
+
+  return {
+    html,
+    text: convertHtmlToWhatsApp(html),
+  };
+};
+
 export const getTransportFormattedText = (transport) => {
   const mobileNumbers = formatContacts(
     transport?.contacts,

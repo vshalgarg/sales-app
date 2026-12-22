@@ -3,10 +3,11 @@ import PurchaseView from "./components/PurchaseView";
 import {
   getPurchaseDetailsById,
   getSupplierDataByCustomer,
+  getCustomerDataBySupplier,
 } from "@/services/PurchaseService";
 import { IconButton, Tooltip, CircularProgress } from "@mui/material";
 import ContentCopyIcon from "@mui/icons-material/ContentCopy";
-import { getSuppliersFormattedText } from "@/utils/copyFormatter";
+import { getSuppliersFormattedText, getCustomersFormattedText} from "@/utils/copyFormatter";
 import CopyDetailsModal from "@/components/CopyDetailsModal";
 import DataTable from "@/components/DataTable";
 import dayjs from "dayjs";
@@ -19,6 +20,7 @@ const PurchaseHistory = ({
   loading,
   page,
   totalItems,
+  filterObject,
   rowsPerPage,
   onPageChange,
   onEdit,
@@ -42,24 +44,46 @@ const PurchaseHistory = ({
   const [copyData, setCopyData] = useState(null);
   const [copyLoadingId, setCopyLoadingId] = useState(null);
   const { showSnackbar } = useSnackbar();
-
+  const [copyTitle, setCopyTitle] = useState("");
   const handleCopyClick = async (row) => {
     try {
       setCopyLoadingId(row.id);
 
       const result = await getSupplierDataByCustomer({
-        fromDate: row.date,
-        toDate: row.date,
+        fromDate:filterObject?.fromDate,
+        toDate: filterObject?.toDate,
         customerId: row.customerId,
       });
-      setCopyData(getSuppliersFormattedText(result));
+     setCopyTitle("Supplier Details");
+     setCopyData(getSuppliersFormattedText(result));
     } catch {
       showSnackbar("Failed to load copy data", "error");
     } finally {
       setCopyLoadingId(null);
     }
   };
-
+  const handleSupplierCopyClick = async (row) => {
+    try {
+      setCopyLoadingId(row.id);
+      const result = await getCustomerDataBySupplier({
+      supplierId: row.supplierId,
+      fromDate: filterObject?.fromDate,
+      toDate: filterObject?.toDate,
+      });
+      
+      const formattedText = getCustomersFormattedText(result);
+      if (!formattedText.text) {
+      showSnackbar("No customer data found", "info");
+      return;
+      }
+      setCopyTitle("Customer Details");
+      setCopyData(formattedText);
+    } catch (error) {
+      showSnackbar(error.message || "Failed to load copy data", "error");
+    } finally {
+     setCopyLoadingId(null);
+    }
+  };
   const handleView = async (row) => {
     try {
       const detail = await getPurchaseDetailsById(row.id);
@@ -89,11 +113,25 @@ const PurchaseHistory = ({
         key: "supplierName",
         label: "Supplier",
         width: "22%",
-        render: (r) => (
-          <NameWithTooltip name={r.supplierName} city={r.supplierCity} />
-        ),
+        render: (r) => {
+        return (
+        <div className="flex items-center gap-1 min-w-0">
+          <NameWithTooltip name={r.supplierName} city={r.supplierCity}/>
+          <Tooltip title="Copy customer data">
+          <IconButton
+            size="small"
+            onClick={(e) => {
+              e.stopPropagation();
+              handleSupplierCopyClick(r);
+            }}
+          >
+          <ContentCopyIcon sx={{ fontSize: 14 }} />
+          </IconButton>
+        </Tooltip>
+        </div>
+         );
+         },
       },
-
       {
         key: "customerName",
         label: "Customer",
@@ -178,16 +216,15 @@ const PurchaseHistory = ({
           onClose={handleCloseView}
         />
       )}
-
-      {copyData && (
-        <CopyDetailsModal
-          open={!!copyData}
-          title="Supplier Details"
-          formattedText={copyData}
-          showSelection={false}
-          onClose={() => setCopyData(null)}
-        />
-      )}
+{copyData && (
+  <CopyDetailsModal
+    open={!!copyData}
+    title={copyTitle}
+    formattedText={copyData}
+    showSelection={false}
+    onClose={() => setCopyData(null)}
+  />
+)}
     </>
   );
 };
