@@ -65,6 +65,7 @@ const parseFormattedEntries = (html = "") => {
         id: `${rawLabel}-${index}`,
         label: rawLabel,
         value: cleanedValue,
+        isHeading: !value.trim(),
       };
     })
     .filter(Boolean);
@@ -72,10 +73,13 @@ const parseFormattedEntries = (html = "") => {
 
 const toFormattedText = (entries) => {
   const html = entries
-    .map(({ label, value }) => `<b>${label}:</b> ${value}<br/>`)
+    .map(({ label, value, isHeading }) =>{
+      if (isHeading) {
+        return `<b>${label}:</b><br/>`;
+      }return `<b>${label}:</b> ${value}<br/>`;
+    })
     .join("");
-
-  return {
+    return {
     html,
     text: convertHtmlToWhatsApp(html),
   };
@@ -223,10 +227,15 @@ export default function CopyDetailsModal({
         false,
         formattedText.bank,
       );
-    }
-
+    } 
+    if (!showSelection) {
+    return {
+      html: formattedText?.html || "",
+      text:formattedText?.text || convertHtmlToWhatsApp(formattedText?.html || ""),
+    };
+  }
     return toFormattedText(selectedLegacyEntries);
-  }, [formattedText, isStructuredCopy, selectedLegacyEntries]);
+  }, [formattedText, isStructuredCopy, selectedLegacyEntries,showSelection,]);
 
   const bankFormattedText = useMemo(() => {
     if (!isStructuredCopy || !hasBankDetails) {
@@ -282,7 +291,9 @@ export default function CopyDetailsModal({
 
   const hasGeneralCopyContent = isStructuredCopy
     ? formattedText.mandatory.length > 0
-    : selectedLegacyEntries.length > 0;
+    : showSelection
+    ? selectedLegacyEntries.length > 0
+    : Boolean(generalFormattedText.html || generalFormattedText.text);
 
   const showLegacySelection = showSelection && !isStructuredCopy;
 

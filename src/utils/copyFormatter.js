@@ -250,47 +250,56 @@ export const getCustomerFormattedText = (customer) => {
     text: base.text,
   };
 };
-
-export const getCustomersFormattedText = (data) => {
+export const getCustomersFormattedText = (data, supplierName = "") => {
   const customers = data?.customers ?? [];
-
   if (!customers.length) {
     return { html: "", text: "" };
   }
+  let html = "";
+  html += `<b>Supplier Name:</b> ${supplierName || "N/A"}<br/>`;
+  html += `<b>Customer Details:</b><br/>`;
+  customers.forEach((customer, index) => {
+    const customerName =
+      customer.customerName || customer.supplierName || "N/A";
 
-  const html = customers
-    .map((customer) => {
-      const bank = buildBankCopyData(customer);
-
-      const bankParts = bank?.accounts
-        ?.map((account) => {
-          const details = account.fields
-            .map(({ label, value }) => `${label}: ${value}`)
-            .join(", ");
-
-          return bank.accounts.length > 1
-            ? `${account.label} (${details})`
-            : details;
-        })
-        .join(" | ");
-
-      const entry = {
-        Name: customer.customerName || customer.supplierName || "",
-        ...(bankParts ? { "Bank Details": bankParts } : {}),
-      };
-
-      return Object.entries(entry)
-        .filter(([_, value]) => value !== "")
-        .map(([key, value]) => `<b>${key}:</b> ${value}`)
-        .join("<br/>");
-    })
-    .join("<br/><br/>");
-
-  return {
-    html,
-    text: convertHtmlToWhatsApp(html),
-  };
+    html += `${index + 1}. ${customerName}<br/>`;
+  });
+  const text = [
+    `Supplier Name: ${supplierName || "N/A"}`,
+    "",
+    "Customer Details:",
+    ...customers.map(
+      (customer, index) =>
+        `${index + 1}. ${customer.customerName || customer.supplierName || "N/A"}`
+    ),
+  ].join("\n");
+  return { html, text };
 };
+
+export const getAllSuppliersFormattedText = (data, customerName = "") => {
+  const suppliers = data?.suppliers ?? [];
+  if (!suppliers.length) {
+    return { html: "", text: "" };
+  }
+  let html = "";
+  html += `<b>Customer Name:</b> ${customerName || "N/A"}<br/>`;
+  html += `<b>Supplier Details:</b><br/>`;
+  suppliers.forEach((supplier, index) => {
+    const supplierName =
+      supplier.supplierName || "N/A";
+      html += `${index + 1}. ${supplierName}<br/>`;
+    });
+    const text = [
+    `Customer Name: ${customerName || "N/A"}`,
+    "",
+    "Supplier Details:",
+    ...suppliers.map(
+      (supplier, index) =>
+        `${index + 1}. ${supplier.supplierName || "N/A"}`
+     ),
+     ].join("\n");
+     return { html, text };
+  };
 
 export const getTransportFormattedText = (transport) => {
   const mobileNumbers = formatContacts(
