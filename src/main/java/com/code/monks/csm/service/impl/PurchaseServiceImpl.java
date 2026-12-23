@@ -485,14 +485,12 @@ public class PurchaseServiceImpl implements PurchaseService {
 
     @Override
     public CopyCustomerDetailsResponseDTO copyCustomerDetailsPerSupplier(CopyCustomerDetailsRequest request) {
-
         log.info(
                 "Copy customer details requested. customerId={}, supplierId={}, staffId={}",
                 request.customerId(),
                 request.supplierId(),
                 request.staffId()
         );
-
         GenericSpecificationBuilder<PurchaseEntity> builder = new GenericSpecificationBuilder<>();
         Specification<PurchaseEntity> specification = builder
                 .fromDate("date", request.fromDate())
@@ -501,18 +499,14 @@ public class PurchaseServiceImpl implements PurchaseService {
                 .joinEqual("customer", "id", request.customerId())
                 .equal("staffId", request.staffId())
                 .build();
-
         List<PurchaseEntity> purchases = purchaseEntryRepo.findAll(specification);
         log.info("Found {} purchase records", purchases.size());
-
         Map<Integer, CustomerEntity> customerMap = new LinkedHashMap<>();
         for (PurchaseEntity purchase : purchases) {
             CustomerEntity customer = purchase.getCustomer();
-            if (customer != null) {
-                customerMap.putIfAbsent(
-                        customer.getId(),
-                        customer
-                );
+            if (customer != null)
+            {
+                customerMap.putIfAbsent(customer.getId(), customer);
             }
         }
         List<CopyCustomerDTO> customers =

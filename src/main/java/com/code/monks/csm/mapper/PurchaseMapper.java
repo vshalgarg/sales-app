@@ -127,9 +127,8 @@ public class PurchaseMapper {
         );
     }
 
-    public CopyCustomerDTO toCustomerCopyDto(
-            CustomerEntity customer
-    ) {
+    public CopyCustomerDTO toCustomerCopyDto(CustomerEntity customer)
+    {
         List<BankDetailResponseDto> bankDetails = customer.getBankDetails() == null ? List.of() : customer.getBankDetails() .stream() .map(bank -> new BankDetailResponseDto(
                 bank.getId(),
                 bank.getBankName(),
@@ -138,9 +137,6 @@ public class PurchaseMapper {
                 bank.getAccountName(),
                 bank.getAccountNumber()
         )) .toList();
-        return new CopyCustomerDTO(
-                customer.getCustomerName(),
-                bankDetails
-        );
+        return new CopyCustomerDTO(customer.getCustomerName(), bankDetails);
     }
 }
