@@ -55,6 +55,7 @@ const PurchaseHistory = ({
         toDate: row.date,
         customerId: row.customerId,
       });
+     setCopyTitle("Supplier Details");
      setCopyData(getSuppliersFormattedText(result));
     } catch {
       showSnackbar("Failed to load copy data", "error");
