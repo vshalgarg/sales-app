@@ -51,7 +51,7 @@ const PurchaseHistory = ({
       setCopyLoadingId(row.id);
 
       const result = await getSupplierDataByCustomer({
-        fromDate:row.date,
+        fromDate: row.date,
         toDate: row.date,
         customerId: row.customerId,
       });
@@ -146,19 +146,7 @@ const PurchaseHistory = ({
         return (
         <div className="flex items-center gap-1 min-w-0">
           <NameWithTooltip name={r.supplierName} city={r.supplierCity}/>
-          {/* <Tooltip title="Copy customer data">
-          <CopyAllIcon
-            size="small"
-            onClick={(e) => {
-              e.stopPropagation();
-              handleSupplierCopyClick(r);
-            }}
-            sx={{padding:"4px" }}
-          >
-          <ContentCopyIcon sx={{ fontSize: 14 }} />
-          </CopyAllIcon>
-        </Tooltip> */}
-        <Tooltip title="Copy customer data">
+          <Tooltip title="Copy customer data">
           <IconButton
             size="small"
             onClick={(e) => {
@@ -276,15 +264,15 @@ const PurchaseHistory = ({
           onClose={handleCloseView}
         />
       )}
-{copyData && (
-  <CopyDetailsModal
-    open={!!copyData}
-    title={copyTitle}
-    formattedText={copyData}
-    showSelection={false}
-    onClose={() => setCopyData(null)}
-  />
-)}
+      {copyData && (
+       <CopyDetailsModal
+        open={!!copyData}
+        title={copyTitle}
+        formattedText={copyData}
+        showSelection={false}
+        onClose={() => setCopyData(null)}
+       />
+      )}
     </>
   );
 };

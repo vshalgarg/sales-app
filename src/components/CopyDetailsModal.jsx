@@ -79,7 +79,7 @@ const toFormattedText = (entries) => {
       }return `<b>${label}:</b> ${value}<br/>`;
     })
     .join("");
-    return {
+  return {
     html,
     text: convertHtmlToWhatsApp(html),
   };
@@ -231,7 +231,7 @@ export default function CopyDetailsModal({
     if (!showSelection) {
     return {
       html: formattedText?.html || "",
-      text:formattedText?.text || convertHtmlToWhatsApp(formattedText?.html || ""),
+      text: convertHtmlToWhatsApp(formattedText?.html || ""),
     };
   }
     return toFormattedText(selectedLegacyEntries);
