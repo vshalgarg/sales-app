@@ -266,13 +266,13 @@ const PurchaseHistory = ({
         />
       )}
       {copyData && (
-       <CopyDetailsModal
-        open={!!copyData}
-        title={copyTitle}
-        formattedText={copyData}
-        showSelection={false}
-        onClose={() => setCopyData(null)}
-       />
+        <CopyDetailsModal
+          open={!!copyData}
+          title={copyTitle}
+          formattedText={copyData}
+          showSelection={false}
+          onClose={() => setCopyData(null)}
+        />
       )}
     </>
   );
