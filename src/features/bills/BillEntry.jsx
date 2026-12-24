@@ -74,6 +74,7 @@ const BillEntry = () => {
   const [tempDocuments, setTempDocuments] = useState([]);
   const fileInputRef = useRef(null);
   const piecesInputRef = useRef(null);
+  const transportInputRef = useRef(null);
   const [userTouched, setUserTouched] = useState(false);
   const { setIsDirty } = useUnsaved();
   const combinedData = {
@@ -100,6 +101,11 @@ const BillEntry = () => {
 
     setIsDirty(localDirty());
   }, [combinedData, userTouched]);
+
+  useEffect(() => {
+  if (!isAddItemModalOpen) {
+    transportInputRef.current?.focus();}
+  }, [isAddItemModalOpen]);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -840,6 +846,7 @@ const BillEntry = () => {
                       //label="Transport"
                       // error={!!errors.transport}
                       // helperText={errors.transport || "Search transport"}
+                      inputRef={transportInputRef}
                       />
                     )}
                   />

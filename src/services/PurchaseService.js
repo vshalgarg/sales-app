@@ -84,6 +84,16 @@ export const getSupplierDataByCustomer = async (payload) => {
   }
 };
 
+export const getCustomerDataBySupplier = async (payload) => {
+  try {
+    const response = await api.post(`/purchase/copy-customers`,payload);
+    const result = checkLogicalError(response.data);
+    return result.data;
+  } catch (error) {
+    throw new Error(handleApiError(error));
+  }
+};
+
 export const downloadPurchaseHistory = async (filterObject) => {
   const { fromDate, toDate, supplierId, customerId, staffId } = filterObject;
   try {
