@@ -16,6 +16,7 @@ import { useState } from "react";
 import { useSnackbar } from "@/contexts/SnackbarContext";
 import NameWithTooltip from "@/components/NameWithTooltip";
 import { useAuth } from "@/contexts/AuthContext";
+import GroupsIcon from "@mui/icons-material/Groups";
 const PurchaseHistory = ({
   data,
   loading,
@@ -158,7 +159,7 @@ const PurchaseHistory = ({
           {copyLoadingId === r.id ? (
             <CircularProgress size={14} />
            ) : (
-            <CopyAllIcon sx={{ fontSize: 16 }} />
+            <GroupsIcon sx={{ fontSize: 16 }} />
            )}
           </IconButton>
         </Tooltip>
@@ -202,7 +203,7 @@ const PurchaseHistory = ({
                   {copyLoadingId === r.id ? (
                   <CircularProgress size={14} />
                   ) : (
-                  <CopyAllIcon sx={{ fontSize: 16 }} />
+                  <GroupsIcon sx={{ fontSize: 16 }} />
                   )}
                   </IconButton>
                 </span>
