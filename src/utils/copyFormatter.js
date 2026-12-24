@@ -259,20 +259,11 @@ export const getCustomersFormattedText = (data, supplierName = "") => {
   html += `<b>Supplier Name:</b> ${supplierName || "N/A"}<br/>`;
   html += `<b>Customer Details:</b><br/>`;
   customers.forEach((customer, index) => {
-    const customerName =
-      customer.customerName || customer.supplierName || "N/A";
-
+    const customerName =customer.customerName || customer.supplierName || "N/A";
     html += `${index + 1}. ${customerName}<br/>`;
   });
-  const text = [
-    `Supplier Name: ${supplierName || "N/A"}`,
-    "",
-    "Customer Details:",
-    ...customers.map(
-      (customer, index) =>
-        `${index + 1}. ${customer.customerName || customer.supplierName || "N/A"}`
-    ),
-  ].join("\n");
+  const text = [`Supplier Name: ${supplierName || "N/A"}`,"","Customer Details:", ...customers.map(
+      (customer, index) =>`${index + 1}. ${customer.customerName || customer.supplierName || "N/A"}`),].join("\n");
   return { html, text };
 };
 
@@ -285,20 +276,11 @@ export const getAllSuppliersFormattedText = (data, customerName = "") => {
   html += `<b>Customer Name:</b> ${customerName || "N/A"}<br/>`;
   html += `<b>Supplier Details:</b><br/>`;
   suppliers.forEach((supplier, index) => {
-    const supplierName =
-      supplier.supplierName || "N/A";
-      html += `${index + 1}. ${supplierName}<br/>`;
-    });
-    const text = [
-    `Customer Name: ${customerName || "N/A"}`,
-    "",
-    "Supplier Details:",
-    ...suppliers.map(
-      (supplier, index) =>
-        `${index + 1}. ${supplier.supplierName || "N/A"}`
-     ),
-     ].join("\n");
-     return { html, text };
+    const supplierName =supplier.supplierName || "N/A";
+    html += `${index + 1}. ${supplierName}<br/>`;});
+    const text = [`Customer Name: ${customerName || "N/A"}`,"","Supplier Details:",...suppliers.map(
+      (supplier, index) => `${index + 1}. ${supplier.supplierName || "N/A"}`),].join("\n");
+    return { html, text };
   };
 
 export const getTransportFormattedText = (transport) => {

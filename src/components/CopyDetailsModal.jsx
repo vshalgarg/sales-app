@@ -289,14 +289,9 @@ export default function CopyDetailsModal({
     }
   };
 
-  const hasGeneralCopyContent = isStructuredCopy
-    ? formattedText.mandatory.length > 0
-    : showSelection
-    ? selectedLegacyEntries.length > 0
-    : Boolean(generalFormattedText.html || generalFormattedText.text);
-
+  const hasGeneralCopyContent = isStructuredCopy? formattedText.mandatory.length > 0 : showSelection
+    ? selectedLegacyEntries.length > 0 : Boolean(generalFormattedText.html || generalFormattedText.text);
   const showLegacySelection = showSelection && !isStructuredCopy;
-
   return (
     <Dialog
       open={open}

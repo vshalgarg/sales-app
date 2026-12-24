@@ -56,8 +56,8 @@ const PurchaseHistory = ({
         toDate: row.date,
         customerId: row.customerId,
       });
-     setCopyTitle("Supplier Details");
-     setCopyData(getSuppliersFormattedText(result));
+      setCopyTitle("Supplier Details");
+      setCopyData(getSuppliersFormattedText(result));
     } catch {
       showSnackbar("Failed to load copy data", "error");
     } finally {
@@ -73,10 +73,7 @@ const PurchaseHistory = ({
       fromDate: filterObject?.fromDate,
       toDate: filterObject?.toDate,
     });
-    const formattedText = getCustomersFormattedText(
-      result,
-      row.supplierName
-    );
+    const formattedText = getCustomersFormattedText(result,row.supplierName);
     if (!formattedText.text) {
       showSnackbar("No customer data found", "info");
       return;
@@ -98,10 +95,7 @@ const PurchaseHistory = ({
         toDate: filterObject?.toDate,
         customerId: row.customerId,
       });
-      const formattedText = getAllSuppliersFormattedText(
-        result,
-        row.customerName
-      )
+      const formattedText = getAllSuppliersFormattedText(result,row.customerName)
       if (!formattedText.text) {
       showSnackbar("No Supplier data found", "info");
       return;
@@ -156,11 +150,7 @@ const PurchaseHistory = ({
             }}
             disabled={copyLoadingId === r.id}
           >
-          {copyLoadingId === r.id ? (
-            <CircularProgress size={14} />
-           ) : (
-            <GroupsIcon sx={{ fontSize: 16 }} />
-           )}
+          {copyLoadingId === r.id ? (<CircularProgress size={14} />) : (<GroupsIcon sx={{ fontSize: 16 }} />)}
           </IconButton>
         </Tooltip>
         </div>
@@ -200,11 +190,7 @@ const PurchaseHistory = ({
                     }}
                     disabled={copyLoadingId === r.id}
                   >
-                  {copyLoadingId === r.id ? (
-                  <CircularProgress size={14} />
-                  ) : (
-                  <GroupsIcon sx={{ fontSize: 16 }} />
-                  )}
+                  {copyLoadingId === r.id ? (<CircularProgress size={14} />) : (<GroupsIcon sx={{ fontSize: 16 }} />)}
                   </IconButton>
                 </span>
               </Tooltip>
