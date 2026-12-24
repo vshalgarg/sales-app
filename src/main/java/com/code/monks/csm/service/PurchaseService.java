@@ -2,12 +2,10 @@ package com.code.monks.csm.service;
 
 import com.code.monks.csm.dto.purchase.PurchaseDetailResponse;
 import com.code.monks.csm.dto.request.AddPurchaseEntryRequestDto;
+import com.code.monks.csm.dto.request.CopyCustomerDetailsRequest;
 import com.code.monks.csm.dto.request.CopySupplierDetailsRequest;
 import com.code.monks.csm.dto.request.UpdatePurchaseEntryReq;
-import com.code.monks.csm.dto.response.AddPurchaseEntryResponseDto;
-import com.code.monks.csm.dto.response.CopySupplierDetailsResponseDTO;
-import com.code.monks.csm.dto.response.PagedResponseDto;
-import com.code.monks.csm.dto.response.PurchaseHistoryResponseDto;
+import com.code.monks.csm.dto.response.*;
 import org.springframework.util.MultiValueMap;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -38,5 +36,6 @@ public interface PurchaseService {
     Map<String, Object> deletePurchaseEntry(int id);
     PurchaseDetailResponse getPurchaseById(int id);
     CopySupplierDetailsResponseDTO copySupplierDetailsPerCustomer(CopySupplierDetailsRequest request);
+    CopyCustomerDetailsResponseDTO copyCustomerDetailsPerSupplier(CopyCustomerDetailsRequest request);
     List<PurchaseHistoryResponseDto> downloadPurchaseHistory(LocalDate fromDate, LocalDate toDate, Integer supplierId, Integer customerId, Integer staffId);
 }

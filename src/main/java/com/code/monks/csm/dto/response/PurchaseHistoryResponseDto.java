@@ -22,5 +22,6 @@ public class PurchaseHistoryResponseDto {
     private String customerCity;
     private String supplierCity;
     private Integer customerId;
+    private Integer supplierId;
 
 }

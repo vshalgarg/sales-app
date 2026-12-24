@@ -77,6 +77,7 @@ public class ApiPaths {
     public static final String DELETE_PURCHASE_ENTRY = "/purchase/entry/delete/{id}";
     public static final String GET_PURCHASE_DETAILS_BY_ID ="/purchase/get/details/{id}";
     public static final String GET_COPY_SUPPLIER_DETAILS_PER_CUSTOMER= "/purchase/copy-suppliers";
+    public static final String GET_COPY_CUSTOMER_DETAILS_PER_SUPPLIER= "/purchase/copy-customers";
     public static final String DOWNLOAD_PURCHASE_HISTORY = "/purchase/entries/download";
 
     public static final String TRANSPORT_SEARCH ="/transports/search";

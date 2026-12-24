@@ -1,10 +1,7 @@
 package com.code.monks.csm.service.impl;
 
 import com.code.monks.csm.dto.purchase.PurchaseDetailResponse;
-import com.code.monks.csm.dto.request.AddPurchaseEntryRequestDto;
-import com.code.monks.csm.dto.request.CopySupplierDetailsRequest;
-import com.code.monks.csm.dto.request.SupplierPurchaseDto;
-import com.code.monks.csm.dto.request.UpdatePurchaseEntryReq;
+import com.code.monks.csm.dto.request.*;
 import com.code.monks.csm.dto.response.*;
 import com.code.monks.csm.entity.*;
 import com.code.monks.csm.enums.UploadModuleEnum;
@@ -483,6 +480,35 @@ public class PurchaseServiceImpl implements PurchaseService {
 
         log.info("Returning {} unique suppliers", suppliers.size());
         return new CopySupplierDetailsResponseDTO(suppliers);
+    }
+
+
+    @Override
+    public CopyCustomerDetailsResponseDTO copyCustomerDetailsPerSupplier(CopyCustomerDetailsRequest request) {
+        log.info("Copy customer details requested. customerId={}, supplierId={}, staffId={}", request.customerId(), request.supplierId(), request.staffId());
+        GenericSpecificationBuilder<PurchaseEntity> builder = new GenericSpecificationBuilder<>();
+        Specification<PurchaseEntity> specification = builder
+                .fromDate("date", request.fromDate())
+                .toDate("date", request.toDate())
+                .joinEqual("supplier", "id", request.supplierId())
+                .joinEqual("customer", "id", request.customerId())
+                .equal("staffId", request.staffId())
+                .build();
+        List<PurchaseEntity> purchases = purchaseEntryRepo.findAll(specification);
+        log.info("Found {} purchase records", purchases.size());
+        Map<Integer, CustomerEntity> customerMap = new LinkedHashMap<>();
+        for (PurchaseEntity purchase : purchases) {
+            CustomerEntity customer = purchase.getCustomer();
+            if (customer != null)
+            {
+                customerMap.putIfAbsent(customer.getId(), customer);
+            }
+        }
+        List<CopyCustomerDTO> customers = customerMap.values().stream()
+                        .map(purchaseMapper::toCustomerCopyDto)
+                        .toList();
+        log.info("Returning {} unique suppliers", customers.size());
+        return new CopyCustomerDetailsResponseDTO(customers);
     }
 
     @Override
