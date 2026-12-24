@@ -129,7 +129,8 @@ public class PurchaseMapper {
 
     public CopyCustomerDTO toCustomerCopyDto(CustomerEntity customer)
     {
-        List<BankDetailResponseDto> bankDetails = customer.getBankDetails() == null ? List.of() : customer.getBankDetails() .stream() .map(bank -> new BankDetailResponseDto(
+        List<BankDetailResponseDto> bankDetails = customer.getBankDetails() == null ? List.of() :
+                customer.getBankDetails() .stream() .map(bank -> new BankDetailResponseDto(
                 bank.getId(),
                 bank.getBankName(),
                 bank.getIfscCode(),

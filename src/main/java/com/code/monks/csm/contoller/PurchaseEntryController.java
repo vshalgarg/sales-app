@@ -116,13 +116,9 @@ public class PurchaseEntryController {
     }
 
     @PostMapping(GET_COPY_CUSTOMER_DETAILS_PER_SUPPLIER)
-    public ResponseEntity<ApiResponse<CopyCustomerDetailsResponseDTO>> copyCustomerDetails(
-            @RequestBody CopyCustomerDetailsRequest request) {
-
+    public ResponseEntity<ApiResponse<CopyCustomerDetailsResponseDTO>> copyCustomerDetails(@RequestBody CopyCustomerDetailsRequest request) {
         CopyCustomerDetailsResponseDTO response = purchaseService.copyCustomerDetailsPerSupplier(request);
-        return ResponseEntity.ok(
-                ApiResponse.success("Copy Customer Details PerSupplier fetched successfully", response)
-        );
+        return ResponseEntity.ok(ApiResponse.success("Copy Customer Details PerSupplier fetched successfully", response));
     }
 
     @GetMapping(DOWNLOAD_PURCHASE_HISTORY)

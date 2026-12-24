@@ -485,12 +485,7 @@ public class PurchaseServiceImpl implements PurchaseService {
 
     @Override
     public CopyCustomerDetailsResponseDTO copyCustomerDetailsPerSupplier(CopyCustomerDetailsRequest request) {
-        log.info(
-                "Copy customer details requested. customerId={}, supplierId={}, staffId={}",
-                request.customerId(),
-                request.supplierId(),
-                request.staffId()
-        );
+        log.info("Copy customer details requested. customerId={}, supplierId={}, staffId={}", request.customerId(), request.supplierId(), request.staffId());
         GenericSpecificationBuilder<PurchaseEntity> builder = new GenericSpecificationBuilder<>();
         Specification<PurchaseEntity> specification = builder
                 .fromDate("date", request.fromDate())
@@ -509,12 +504,9 @@ public class PurchaseServiceImpl implements PurchaseService {
                 customerMap.putIfAbsent(customer.getId(), customer);
             }
         }
-        List<CopyCustomerDTO> customers =
-                customerMap.values()
-                        .stream()
+        List<CopyCustomerDTO> customers = customerMap.values().stream()
                         .map(purchaseMapper::toCustomerCopyDto)
                         .toList();
-
         log.info("Returning {} unique suppliers", customers.size());
         return new CopyCustomerDetailsResponseDTO(customers);
     }

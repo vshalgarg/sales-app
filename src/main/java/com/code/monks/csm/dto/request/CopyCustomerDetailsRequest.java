@@ -8,6 +8,5 @@ public record CopyCustomerDetailsRequest(
         Integer supplierId,
         Integer customerId,
         Integer staffId
-) {
-}
+) { }
 
