@@ -4,6 +4,7 @@ import com.code.monks.csm.annotation.HasPermission;
 import com.code.monks.csm.dto.ApiResponse;
 import com.code.monks.csm.dto.purchase.PurchaseDetailResponse;
 import com.code.monks.csm.dto.request.AddPurchaseEntryRequestDto;
+import com.code.monks.csm.dto.request.CopyCustomerDetailsRequest;
 import com.code.monks.csm.dto.request.CopySupplierDetailsRequest;
 import com.code.monks.csm.dto.request.UpdatePurchaseEntryReq;
 import com.code.monks.csm.dto.response.*;
@@ -112,6 +113,12 @@ public class PurchaseEntryController {
         return ResponseEntity.ok(
                 ApiResponse.success("Copy Supplier Details PerCustomer fetched successfully", response)
         );
+    }
+
+    @PostMapping(GET_COPY_CUSTOMER_DETAILS_PER_SUPPLIER)
+    public ResponseEntity<ApiResponse<CopyCustomerDetailsResponseDTO>> copyCustomerDetails(@RequestBody CopyCustomerDetailsRequest request) {
+        CopyCustomerDetailsResponseDTO response = purchaseService.copyCustomerDetailsPerSupplier(request);
+        return ResponseEntity.ok(ApiResponse.success("Copy Customer Details PerSupplier fetched successfully", response));
     }
 
     @GetMapping(DOWNLOAD_PURCHASE_HISTORY)
